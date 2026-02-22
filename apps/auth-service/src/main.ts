@@ -15,9 +15,14 @@ app.get('/', (req, res) => {
     res.send({ 'message': 'Hello from API' });
 });
 
-
-
-app.listen(port, host, () => {
-    console.log(`[ ready ] http://${host}:${port}`);
+const port = process.env.PORT || 6001;
+const server =app.listen(port, () => {
+  console.log(`Auth service running at http://localhost:${port}/api`);
 });
+
+
+server.on("error",(err)=>{
+console.log("Server error:",err);
+})
+
 
