@@ -1,6 +1,11 @@
 'use client';
 import { AlignLeft, ChevronDown } from "lucide-react";
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { navItems } from "../../../configs/constants";
+
+
+
 
 const HeaderBottom = () => {
   const [show, setShow] = useState(false);
@@ -10,7 +15,7 @@ const HeaderBottom = () => {
   // Track scroll position
   useEffect(() => {
     const handleScroll = () => {
-      if (window.screenY > 100) {
+      if (window.scrollY > 100) {
         setIsSticky(true);
       } else {
         setIsSticky(false);
@@ -32,13 +37,13 @@ const HeaderBottom = () => {
 
         {/* All dropdowns */}
 
-        <div className={`w-[260px] ${isSticky && '-mb-2'} cursor-pointer flex items-center justify-between px-5 h-[50px] bg-[#3489ff]`}
+        <div className={`w-[260px] ${isSticky && '-mb-2'} cursor-pointer flex items-center justify-between px-5 h-[50px] `}
           onClick={() => setShow(!show)}>
           <div className="flex items-center gap-2">
             <AlignLeft color="white" />
-            <span className="text-white font-medium">All Categories</span>
+            <span className=" font-medium">All Categories</span>
           </div>
-          <ChevronDown color="white" size={18} />
+          <ChevronDown color="black" size={18} />
         </div>
 
 
@@ -53,6 +58,17 @@ const HeaderBottom = () => {
         {/* Navigattions Links  */}
 
         <div className="flex items-center">
+          {navItems.map((i: NavItemsTypes, index: number) => (
+            <Link
+              className="px-5 font-medium text-lg"
+              href={i.href}
+              key={index}>
+              {i.title}
+            </Link>
+          ))}
+
+        </div>
+        <div>
 
         </div>
 

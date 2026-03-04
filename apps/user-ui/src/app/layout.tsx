@@ -4,7 +4,7 @@ import { Poppins, Roboto } from "next/font/google";
 
 
 export const metadata = {
-  title: 'Giga HUB',
+  title: 'Dokan - Multi Vendor Ecommerce Shop in Yemen',
   description: 'first multi vendor ecommerce shop in yemen',
 }
 const roboto = Roboto({
