@@ -135,7 +135,7 @@ const login = () => {
             </button>
 
             {serverError && (
-              <p className="text-red-500 text-sm mb-2">
+              <p className="text-red-500 text-sm mb-2 ">
                 {String(serverError)}
               </p>
             )}
