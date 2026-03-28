@@ -1,6 +1,7 @@
 import './global.css';
 import Header from "../shared/widgets/header";
 import { Poppins, Roboto } from "next/font/google";
+import Providers from './providers';
 
 
 export const metadata = {
@@ -27,10 +28,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${roboto.variable} ${poppins.variable}`}>
+        <Providers>
 
-        <Header />
+          <Header />
 
-        {children}
+          {children}
+        </Providers>
 
       </body>
     </html>
