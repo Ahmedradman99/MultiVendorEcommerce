@@ -20,7 +20,7 @@ type FormData = {
 const Signup = () => {
 
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  // const [serverError, setServerError] = useState<string | null>(null);
   const [showOtp, setShowOtp] = useState(false);
   const [canResend, setCanResend] = useState(true);
   const [timer, setTimer] = useState(60);
@@ -71,6 +71,24 @@ const Signup = () => {
   });
 
 
+  const verifyOtpMutation = useMutation({
+    mutationFn: async () => {
+      if (!userData) return;
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_SERVER_URI}/api/verify-user`,
+        {
+          ...userData,
+          otp: otp.join(""),
+        }
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      router.push("/login");
+    }
+
+  });
+
 
 
 
@@ -102,7 +120,11 @@ const Signup = () => {
     }
   };
 
-  const resendOtp = () => { };
+  const resendOtp = () => {
+    if (userData) {
+      signupMutation.mutate(userData);
+    }
+  };
 
   return (
     <div className="w-full py-10 min-h-[85vh] bg-[#f1f1f1] ">
@@ -226,11 +248,11 @@ const Signup = () => {
                 {signupMutation.isPending ? "Signup..." : "Signup"}
               </button>
 
-              {serverError && (
+              {/* {serverError && (
                 <p className="text-red-500 text-sm mb-2 ">
                   {String(serverError)}
                 </p>
-              )}
+              )} */}
 
             </form>
 
@@ -256,8 +278,11 @@ const Signup = () => {
                   />
                 ))}
               </div>
-              <button className="w-full text-lg cursor-pointer bg-blue-500 text-white  py-2 mt-4  rounded-lg">
-                Verify OTP
+              <button className="w-full text-lg cursor-pointer bg-blue-500 text-white  py-2 mt-4  rounded-lg"
+                disabled={verifyOtpMutation.isPending}
+                onClick={() => verifyOtpMutation.mutate()}
+              >
+                {verifyOtpMutation.isPending ? "Verifying......" : "Verfiy OTP"}
               </button>
               <p className="text-center text-sm mt-4">
                 {canResend ? (
@@ -271,6 +296,15 @@ const Signup = () => {
                   `Resend OTP in ${timer}s`
                 )}
               </p>
+              {verifyOtpMutation?.isError &&
+                verifyOtpMutation.error instanceof AxiosError && (
+                  <p className="text-red-500 text-sm mt-2 ">
+                    {verifyOtpMutation.error.response?.data?.message ||
+                      verifyOtpMutation.error.message}
+                  </p>
+                )
+              }
+
 
             </div>
           )}
