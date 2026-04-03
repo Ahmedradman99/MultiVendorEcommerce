@@ -3,6 +3,7 @@ import { AlignLeft, ChevronDown } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { navItems } from "../../../configs/constants";
+import useUser from "apps/user-ui/src/hooks/useUser";
 
 
 
@@ -10,6 +11,8 @@ import { navItems } from "../../../configs/constants";
 const HeaderBottom = () => {
   const [show, setShow] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
+  const { user } = useUser();
+  console.log(user);
 
 
   // Track scroll position

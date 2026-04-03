@@ -1,16 +1,21 @@
+'use client';
 import Link from "next/link";
 import React from "react";
 import { HeartIcon, Search, ShoppingCart } from "lucide-react";
 import ProfileIcon from "../../../assets/svgs/profile-icon";
 import HeaderBottom from "./header-bottom";
+import useUser from "apps/user-ui/src/hooks/useUser"
 
 const Header = () => {
+
+  const { user, isLoading } = useUser();
+
   return (
     <div className="w-full bg-white">
       <div className="w-[80%] py-5 m-auto flex items-center justify-between">
         <div>
           <Link href={"/"}>
-            <span className="text-3xl font-[500]">Eshop</span>
+            <span className="text-3xl font-[500]">Dokan</span>
           </Link>
         </div>
         <div className="w-[50%] relative">
@@ -26,15 +31,34 @@ const Header = () => {
         </div>
         <div className="flex items-center  gap-8 ">
           <div className="flex items-center  gap-2 ">
-            <Link className="border-2 w-[50px] h-[50px] flex items-center justify-center rounded-full border-[#010f1c1a]" href="/login">
-              <ProfileIcon name="John Doe" />
-            </Link>
+            {!isLoading && user ? (<>
+              <Link href={"/profile"}>
 
-            <Link
-              href={"/login"}>
-              <span className="block font-medium">Hello,</span>
-              <span className="font-semibold  ">Sign In</span>
-            </Link>
+                <ProfileIcon name={user?.name} />
+              </Link>
+              <Link
+                href={"/login"}>
+                <span className="block font-medium">Hello,</span>
+                <span className="font-semibold  ">{user?.name}</span>
+              </Link>
+            </>
+
+            ) : (
+              <>
+                <Link className="border-2 w-[50px] h-[50px]
+             flex items-center justify-center rounded-full border-[#010f1c1a]"
+                  href="/login">
+                  <ProfileIcon name="" />
+                </Link>
+                <Link
+                  href={"/login"}>
+                  <span className="block font-medium">Hello,</span>
+                  <span className="font-semibold  ">Sign In</span>
+                </Link>
+              </>
+            )}
+
+
           </div>
           <div className="flex items-center gap-5">
 
