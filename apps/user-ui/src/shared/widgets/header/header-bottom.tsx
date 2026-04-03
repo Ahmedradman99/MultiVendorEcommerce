@@ -11,8 +11,8 @@ import useUser from "apps/user-ui/src/hooks/useUser";
 const HeaderBottom = () => {
   const [show, setShow] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
-  const { user } = useUser();
-  console.log(user);
+  const { user, isLoading } = useUser();
+
 
 
   // Track scroll position

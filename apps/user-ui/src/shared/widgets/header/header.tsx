@@ -37,7 +37,7 @@ const Header = () => {
                 <ProfileIcon name={user?.name} />
               </Link>
               <Link
-                href={"/login"}>
+                href={"/profile"}>
                 <span className="block font-medium">Hello,</span>
                 <span className="font-semibold  ">{user?.name}</span>
               </Link>
@@ -53,7 +53,7 @@ const Header = () => {
                 <Link
                   href={"/login"}>
                   <span className="block font-medium">Hello,</span>
-                  <span className="font-semibold  ">Sign In</span>
+                  <span className="font-semibold  ">{isLoading ? "..." : "Sign In"}</span>
                 </Link>
               </>
             )}
