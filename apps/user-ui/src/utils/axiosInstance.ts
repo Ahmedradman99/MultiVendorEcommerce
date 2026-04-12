@@ -62,7 +62,7 @@ axiosInstance.interceptors.response.use(
 
       try {
         await axiosInstance.post(
-          "/api/refresh-token-user",
+          "/api/refresh-token",
           {},
           { withCredentials: true }
         );
