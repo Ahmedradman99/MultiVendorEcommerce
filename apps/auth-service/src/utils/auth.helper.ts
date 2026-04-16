@@ -6,6 +6,7 @@ import { Request, Response, NextFunction } from "express";
 import prisma from "@packages/libs/prisma";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const validateRegistrationData = (data: any, userType: "user" | "seller") => {
   const { name, email, password, phone_number, country } = data;
 
@@ -118,10 +119,10 @@ export const handleForgotPassword = async (
     if (!email) throw new ValidationError("Email is required!");
 
     // Find user/seller in DB
-   const user =
-  userType === "user"
-    ? await prisma.users.findUnique({ where: { email } })
-    : await prisma.sellers.findUnique({ where: { email } });
+    const user =
+      userType === "user"
+        ? await prisma.users.findUnique({ where: { email } })
+        : await prisma.sellers.findUnique({ where: { email } });
 
 
     if (!user) throw new ValidationError(`${userType} not found !`);
@@ -133,10 +134,10 @@ export const handleForgotPassword = async (
     // Generate OTP and send Email
     await sendOtp(
       user.name,
-       email,
-        userType === "user" ?
+      email,
+      userType === "user" ?
         "forgot-password-user-mail"
-        :"forgot-password-seller-mail" );
+        : "forgot-password-seller-mail");
 
     res
       .status(200)
