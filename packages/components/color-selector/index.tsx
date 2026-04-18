@@ -51,28 +51,32 @@ const ColorSelector = ({ control, errors }: any) => {
             })}
 
             {/*Add new color */}
-            <button className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-gray-500 bg-gray-800  hover:bg-gray-700 transition"
+            <button type="button"
+              onClick={() => setShowColorPicker(!showColorPicker)}
+              className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-gray-500 bg-gray-800  hover:bg-gray-700 transition"
             > <Plus size={16} color="white" />
             </button>
 
             {/* Color picker */}
-            <div className="relative flex items-center gap-2">
-              <input
-                type="color"
-                value={newColor}
-                onChange={(e) => setNewColor(e.target.value)}
-                className="w-10 h-10 p-0 border-none cursor-pointer"
-              />
-              <button type="button"
-                onClick={() => {
-                  setCustomColors([...customColors, newColor]);
-                  setShowColorPicker(false);
-                }}
-                className="px-3 py-1 bg-gray-700 text-white rounded-md text-sm"
-              >
-                Add
-              </button>
-            </div>
+            {showColorPicker && (
+              <div className="relative flex items-center gap-2">
+                <input
+                  type="color"
+                  value={newColor}
+                  onChange={(e) => setNewColor(e.target.value)}
+                  className="w-10 h-10 p-0 border-none cursor-pointer"
+                />
+                <button type="button"
+                  onClick={() => {
+                    setCustomColors([...customColors, newColor]);
+                    setShowColorPicker(false);
+                  }}
+                  className="px-3 py-1 bg-gray-700 text-white rounded-md text-sm"
+                >
+                  Add
+                </button>
+              </div>
+            )}
 
           </div>
         )}
