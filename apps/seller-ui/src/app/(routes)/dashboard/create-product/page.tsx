@@ -1,12 +1,14 @@
 'use client';
 import ImagePlaceHolder from 'apps/seller-ui/src/shared/components/image-placeholder';
+import axiosInstance from 'apps/seller-ui/src/utils/axiosInstance';
 import { ChevronRight } from 'lucide-react';
+import { useQuery } from 'node_modules/@tanstack/react-query/build/modern/useQuery';
 import ColorSelector from 'packages/components/color-selector';
 import CustomProperties from 'packages/components/custom-properties';
 import CustomSpecifications from 'packages/components/custom-specifications';
 import Input from 'packages/components/input';
 import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 
 const Page = () => {
   const {
@@ -22,6 +24,30 @@ const Page = () => {
   const [isChanged, setIsChanged] = useState(false);
   const [images, setImages] = useState<(File | null)[]>([null]);
   const [loading, setLoading] = useState(false);
+
+
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["categories"],
+    queryFn: async () => {
+      try {
+        const res = await axiosInstance.get("/product/api/get-categories");
+        return res.data;
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    staleTime: 1000 * 60 * 5,
+    retry: 2,
+  });
+
+
+  const categories = data?.categories || [];
+  const subCategoriesData = data?.subCategories || {};
+  const selectedCategory = watch("category");
+  const regularPrice = watch("regular_price");
+  console.log(categories, subCategoriesData);
+
 
   const onSubmit = (data: any) => {
     console.log(data);
@@ -274,6 +300,39 @@ const Page = () => {
               <label className="block font-semibold text-gray-300 mb-1">
                 Category *
               </label>
+              {isLoading ? (
+                <p className="text-gray-400">Loading categories ...</p>
+              ) : isError ? (
+                <p className="text-red-500">Failed to load categories</p>
+              ) : (
+                <Controller
+                  name="category"
+                  control={control}
+                  rules={{ required: "Category is required" }}
+                  render={({ field }) => (
+                    <select
+                      {...field}
+                      className="w-full border outline-none border-gray-700 bg-transparent"
+                    >
+
+                      <option value="" className="bg-black">
+                        Select Category
+                      </option>
+                      {categories?.map((category: string) => (
+                        <option value={category} key={category}
+                          className="bg-black">
+                          {category}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                />
+              )}
+              {errors.category && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.category.message as string}
+                </p>
+              )}
             </div>
           </div>
 
