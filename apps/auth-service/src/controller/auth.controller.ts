@@ -160,18 +160,26 @@ export const refreshToken = async (
       req.cookies["seller-refresh-token"] ||
       req.headers.authorization?.split(" ")[1];
 
+    // if (!refreshToken) {
+    //   return new ValidationError("Unauthorized! No refresh token.");
+    // }
     if (!refreshToken) {
-      return new ValidationError("Unauthorized! No refresh token.");
+      return next(new ValidationError("Unauthorized! No refresh token."));
     }
+
 
     const decoded = jwt.verify(
       refreshToken,
       process.env.REFRESH_TOKEN_SECRET as string
     ) as { id: string; role: string };
 
+    // if (!decoded || !decoded.id || !decoded.role) {
+    //   return new JsonWebTokenError("Forbidden! Invalid refresh token.");
+    // }
     if (!decoded || !decoded.id || !decoded.role) {
-      return new JsonWebTokenError("Forbidden! Invalid refresh token.");
+      return next(new JsonWebTokenError("Forbidden! Invalid refresh token."));
     }
+
 
     // had been edited to use same fn
     let account;
@@ -185,9 +193,13 @@ export const refreshToken = async (
       //end
 
     }
+    // if (!account) {
+    //   return new AuthError("Forbidden! User/Seller not found");
+    // }
     if (!account) {
-      return new AuthError("Forbidden! User/Seller not found");
+      return next(new AuthError("Forbidden! User/Seller not found"));
     }
+
 
     const newAccessToken = jwt.sign(
       { id: decoded.id, role: decoded.role },
@@ -491,8 +503,11 @@ export const loginSeller = async (
     if (!isMatch) {
       return next(new ValidationError("Invalid email or password!"));
     }
-    res.clearCookie("access_token");
-    res.clearCookie("refresh_token");
+    // res.clearCookie("access_token");
+    // res.clearCookie("refresh_token");
+    res.clearCookie("seller-access-token");
+    res.clearCookie("seller-refresh-token");
+
 
     // Generate access and refresh tokens
     const accessToken = jwt.sign(
