@@ -503,17 +503,17 @@ export const loginSeller = async (
     if (!isMatch) {
       return next(new ValidationError("Invalid email or password!"));
     }
-    // res.clearCookie("access_token");
-    // res.clearCookie("refresh_token");
-    res.clearCookie("seller-access-token");
-    res.clearCookie("seller-refresh-token");
+    res.clearCookie("access_token");
+    res.clearCookie("refresh_token");
+    // res.clearCookie("seller-access-token");
+    // res.clearCookie("seller-refresh-token");
 
 
     // Generate access and refresh tokens
     const accessToken = jwt.sign(
       { id: seller.id, role: "seller" },
       process.env.ACCESS_TOKEN_SECRET as string,
-      { expiresIn: "15m" }
+      { expiresIn: "15m" }//it was 15m but i have changed it to 60m for testing purpose, you can change it back to 15m when you are done with testing
     );
 
     const refreshToken = jwt.sign(
