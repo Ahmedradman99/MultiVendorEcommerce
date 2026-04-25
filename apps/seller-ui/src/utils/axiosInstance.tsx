@@ -39,10 +39,17 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
+    // const originalRequest = error.config;
+    const originalRequest = error.config as any;
+    0
 
     // prevent infinite retry loop
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // if (error.response?.status === 401 && !originalRequest._retry)
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !originalRequest.url.includes("/refresh-token")
+    ) {
       if (isRefreshing) {
         return new Promise((resolve) => {
           subscribeTokenRefresh(() =>

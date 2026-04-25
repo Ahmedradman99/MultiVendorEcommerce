@@ -79,7 +79,7 @@ const Login = () => {
 
             <input
               type="email"
-              placeholder="radmanahmed.99@gmail.com"
+              placeholder="username@gmail.com"
               className="w-full p-2 border border-gray-300 outline-0 !rounded mb-1"
               {...register("email", {
                 required: "Email is required",

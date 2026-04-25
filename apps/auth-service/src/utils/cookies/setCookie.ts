@@ -7,6 +7,7 @@
 //     sameSite: "none",
 //     maxAge: 7 * 24 * 60 * 60 * 1000, // 7days
 //   });
+
 import { Response } from "express";
 
 export const setCookie = (
@@ -19,8 +20,13 @@ export const setCookie = (
     secure: false, // اجعلها true في production
     sameSite: "lax",
     path: "/",
-    maxAge: name === "refresh_token"
-      ? 7 * 24 * 60 * 60 * 1000
-      : 15 * 60 * 1000,
+    maxAge:
+      name.includes("refresh")
+        ? 7 * 24 * 60 * 60 * 1000
+        : 15 * 60 * 1000,
+
+    // maxAge: name === "refresh_token"
+    //   ? 7 * 24 * 60 * 60 * 1000
+    //   : 15 * 60 * 1000,
   });
 };

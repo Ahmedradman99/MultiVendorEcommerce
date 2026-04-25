@@ -104,8 +104,11 @@ export const loginUser = async (
     if (!isMatch) {
       return next(new AuthError("Invalid email or password"));
     }
-    res.clearCookie("seller-access_token");
-    res.clearCookie("seller-refresh_token");
+    res.clearCookie("seller-access-token");
+    res.clearCookie("seller-refresh-token");
+    // res.clearCookie("seller-access_token");
+    // res.clearCookie("seller-refresh_token");
+
 
     // Generate access and refresh token
     const accessToken = jwt.sign(
@@ -146,6 +149,8 @@ export const loginUser = async (
     return next(error);
   }
 };
+
+
 
 
 //refresh token
@@ -503,8 +508,10 @@ export const loginSeller = async (
     if (!isMatch) {
       return next(new ValidationError("Invalid email or password!"));
     }
-    res.clearCookie("access_token");
-    res.clearCookie("refresh_token");
+    res.clearCookie("seller-access-token");
+    res.clearCookie("seller-refresh-token");
+    // res.clearCookie("access_token");
+    // res.clearCookie("refresh_token");
     // res.clearCookie("seller-access-token");
     // res.clearCookie("seller-refresh-token");
 
