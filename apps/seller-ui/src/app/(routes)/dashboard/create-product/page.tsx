@@ -4,6 +4,7 @@ import { enhancements } from 'apps/seller-ui/src/utils/AI.enhancements';
 import axiosInstance from 'apps/seller-ui/src/utils/axiosInstance';
 import { ChevronRight, Wand, X } from 'lucide-react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useQuery } from 'node_modules/@tanstack/react-query/build/modern/useQuery';
 import ColorSelector from 'packages/components/color-selector';
 import CustomProperties from 'packages/components/custom-properties';
@@ -13,6 +14,7 @@ import RichTextEditor from 'packages/components/rich-text-editor';
 import SizeSelector from 'packages/components/size-selector';
 import React, { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 interface UploadedImage {
   fileId: string;
@@ -33,10 +35,14 @@ const Page = () => {
   const [isChanged, setIsChanged] = useState(true);
   const [activeEffect, setActiveEffect] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState('');
+  //myown
+  const [originalImage, setOriginalImage] = useState('');
+
   const [pictureUploadingLoader, setPictureUploadingLoader] = useState(false);
   const [images, setImages] = useState<(UploadedImage | null)[]>([null]);
   const [loading, setLoading] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const router = useRouter();
 
 
 
@@ -75,8 +81,16 @@ const Page = () => {
   console.log(categories, subCategoriesData);
 
 
-  const onSubmit = (data: any) => {
-    console.log(data);
+  const onSubmit = async (data: any) => {
+    try {
+      setLoading(true);
+      await axiosInstance.post("/product/api/create-product", data);
+      router.push("/dashboard/all-products");
+    } catch (error: any) {
+      toast.error(error?.data?.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const convertFileToBase64 = (file: File) => {
@@ -149,13 +163,28 @@ const Page = () => {
   };
 
 
+  // const applyTransformation = async (transformation: string) => {
+  //   if (!selectedImage || processing) return;
+  //   setProcessing(true);
+  //   setActiveEffect(transformation);
+
+  //   try {
+  //     const transformedUrl = `${selectedImage}?tr=${transformation}`;
+  //     setSelectedImage(transformedUrl);
+  //   } catch (error) {
+  //     console.log(error);
+  //   } finally {
+  //     setProcessing(false);
+  //   }
+  // };
   const applyTransformation = async (transformation: string) => {
-    if (!selectedImage || processing) return;
+    if (!originalImage || processing) return;
+
     setProcessing(true);
     setActiveEffect(transformation);
 
     try {
-      const transformedUrl = `${selectedImage}?tr=${transformation}`;
+      const transformedUrl = `${originalImage}?tr=${transformation}`;
       setSelectedImage(transformedUrl);
     } catch (error) {
       console.log(error);
@@ -163,6 +192,7 @@ const Page = () => {
       setProcessing(false);
     }
   };
+
 
 
 
@@ -202,7 +232,12 @@ const Page = () => {
               pictureUploadingLoader={pictureUploadingLoader}
               index={0}
               onImageChange={handleImageChange}
-              setSelectedImage={setSelectedImage}
+              // setSelectedImage={setSelectedImage}
+              setSelectedImage={(url: string) => {
+                setSelectedImage(url);
+                setOriginalImage(url);
+              }}
+
               onRemove={handleRemoveImage}
             />
           )}
@@ -217,7 +252,12 @@ const Page = () => {
               images={images}
               key={index}
               small
-              setSelectedImage={setSelectedImage}
+              // setSelectedImage={setSelectedImage}
+              setSelectedImage={(url: string) => {
+                setSelectedImage(url);
+                setOriginalImage(url);
+              }}
+
               index={index + 1}
               onImageChange={handleImageChange}
               onRemove={handleRemoveImage}
@@ -251,7 +291,7 @@ const Page = () => {
                   cols={10}
                   label="Short Description * (Max 150 words)"
                   placeholder="Enter product description for quick view"
-                  {...register("description", {
+                  {...register("short_description", {
                     required: "Description is required",
                     validate: (value) => {
                       const wordCount = value.trim().split(/\s+/).length;
@@ -460,15 +500,34 @@ const Page = () => {
                 <Controller
                   name="detailed_description"
                   control={control}
+                  // rules={{
+                  //   required: "Detailed description is required!",
+                  //   validate: (value) => {
+                  //     const wordCount = value
+                  //       ?.split(/\s+/)
+                  //       .filter((word: string) => word.length);
+                  //     return (
+                  //       wordCount?.length >= 100 ||
+                  //       "Description must be at least 100 words!"
+                  //     );
+                  //   },
+                  // }}
                   rules={{
                     required: "Detailed description is required!",
                     validate: (value) => {
-                      const wordCount = value
-                        ?.split(/\s+/)
-                        .filter((word: string) => word.length);
+                      const parser = new DOMParser();
+                      const doc = parser.parseFromString(value || "", "text/html");
+
+                      const plainText = doc.body.textContent || "";
+
+                      const wordCount = plainText
+                        .trim()
+                        .split(/\s+/)
+                        .filter(Boolean).length;
+
                       return (
-                        wordCount?.length >= 100 ||
-                        "Description must be at least 100 words!"
+                        wordCount >= 100 ||
+                        `Description must be at least 100 words! Current: ${wordCount}`
                       );
                     },
                   }}
@@ -652,6 +711,7 @@ const Page = () => {
                 src={selectedImage}
                 alt="Enhanced Image"
                 layout='fill'
+                unoptimized
                 className="object-cover" />
 
             </div>

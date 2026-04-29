@@ -13,6 +13,7 @@ const ImagePlaceHolder = ({
   setSelectedImage,
   setOpenImageModal,
   images,
+
 }: {
   size: string;
   small?: boolean;
