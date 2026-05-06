@@ -5,7 +5,7 @@ import Providers from './providers';
 
 
 export const metadata = {
-  title: 'Dokan - Multi Vendor Ecommerce Shop in Yemen',
+  title: 'YemeniShop - Multi Vendor Ecommerce Shop in Yemen',
   description: 'first multi vendor ecommerce shop in yemen',
 }
 const roboto = Roboto({

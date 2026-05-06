@@ -40,14 +40,38 @@ const HeaderBottom = () => {
 
         {/* All dropdowns */}
 
-        <div className={`w-[260px] ${isSticky && '-mb-2'} cursor-pointer flex items-center justify-between px-5 h-[50px] `}
+        {/* <div className={`w-[260px] ${isSticky && '-mb-2'} cursor-pointer flex items-center justify-between px-5 h-[40px] bg-blue-500 `}
           onClick={() => setShow(!show)}>
           <div className="flex items-center gap-2">
             <AlignLeft color="white" />
-            <span className=" font-medium">All Categories</span>
+            <span className=" font-medium text-white">All Categories</span>
           </div>
-          <ChevronDown color="black" size={18} />
+          <ChevronDown color="white" size={18} />
+        </div> */}
+        <div
+          onClick={() => setShow(!show)}
+          className={`w-[230px] ${isSticky ? "-mb-1" : ""
+            } h-[46px] px-4 rounded-xl bg-white shadow-sm hover:shadow-md cursor-pointer transition-all duration-300 flex items-center justify-between group`}
+        >
+          {/* Left Side */}
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-[#115061]/10 flex items-center justify-center">
+              <AlignLeft className="w-4 h-4 text-[#115061]" />
+            </div>
+
+            <span className="text-[15px] font-semibold text-slate-700 group-hover:text-[#115061] transition-colors">
+              All Categories
+            </span>
+          </div>
+
+          {/* Right Icon */}
+          <ChevronDown
+            className={`w-4 h-4 text-slate-500 transition-all duration-300 ${show ? "rotate-180 text-[#115061]" : ""
+              }`}
+          />
         </div>
+
+
 
 
         {/* Dropdown menu */}

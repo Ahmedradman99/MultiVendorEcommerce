@@ -174,7 +174,7 @@ const ForgotPassword = () => {
 
             <>
               <h3 className="text-3xl font-semibold text-center mb-2">
-                Login to Dokan
+                Login to YemeniShop
               </h3>
 
               <p className="text-center text-gray-500 mb-4">
