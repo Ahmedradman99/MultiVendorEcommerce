@@ -251,7 +251,8 @@ export const createProduct = async (req: any,
         category,
         subCategory,
         colors: colors || [],
-        discount_codes: discountCodes.map((codeId: string) => codeId),
+        // discount_codes: discountCodes.map((codeId: string) => codeId),
+        discount_codes: discountCodes?.map((codeId: string) => codeId) || [],
         sizes: sizes || [],
         stock: parseInt(stock),
         sale_price: parseFloat(sale_price),
@@ -273,10 +274,16 @@ export const createProduct = async (req: any,
       success: true,
       newProduct,
     });
-  } catch (error) {
-    next(error);
+  } catch (error: any) {
+    console.error("CREATE PRODUCT ERROR:", error);
+    return res.status(500).json({
+      message: error?.message,
+      stack: error?.stack
+    });
   }
 };
+
+
 
 
 // get logged in seller products
