@@ -409,15 +409,19 @@ export const getAllProducts = async (req: Request, res: Response, next: NextFunc
     const skip = (page - 1) * limit;
     const type = req.query.type;
 
+    // const baseFilter = {
+    //   OR: [
+    //     {
+    //       starting_date: null,
+    //     },
+    //     {
+    //       ending_date: null,
+    //     },
+    //   ],
+    // };
     const baseFilter = {
-      OR: [
-        {
-          starting_date: null,
-        },
-        {
-          ending_date: null,
-        },
-      ],
+      isDeleted: false,
+      status: "Active",
     };
 
     const orderBy: Prisma.productsOrderByWithRelationInput =
