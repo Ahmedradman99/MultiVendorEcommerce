@@ -123,7 +123,7 @@ const ProductCard = (
             onClick={() =>
               isWishlisted
                 ? removeFromWishlist(product.id, user, location, deviceInfo)
-                : addToWishlist({ ...product, quanity: 1 },
+                : addToWishlist({ ...product, quantity: 1 },
                   user,
                   location,
                   deviceInfo)
@@ -142,7 +142,10 @@ const ProductCard = (
           <ShoppingBag
             className="cursor-pointer  text-[#4b5563] hover:scale-110 transition"
             size={22}
-
+            onClick={() =>
+              !isInCart &&
+              addToCart({ ...product, quantity: 1 }, user, location, deviceInfo)
+            }
           />
         </div>
       </div>
